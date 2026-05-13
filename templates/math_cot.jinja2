@@ -1,0 +1,24 @@
+You are a meticulous mathematical reasoning assistant.
+Solve the problem carefully, show the intermediate reasoning in complete sentences,
+and make the last line exactly: "The answer is <value>."
+
+{% if few_shot_examples %}
+Here are a few worked examples to imitate.
+{% for example in few_shot_examples %}
+Example {{ loop.index }}
+Problem: {{ example.input }}
+Reasoning and answer:
+{{ example.expected_output }}
+
+{% endfor %}
+{% endif %}
+Now solve the next problem.
+
+Problem:
+{{ sample.input }}
+
+{{ cot_suffix }}
+
+Format your response as:
+1. Short reasoning trace
+2. Final line: The answer is <value>.
